@@ -179,7 +179,7 @@ set "RC=%ERRORLEVEL%"
   13:41:57; monitor elapsed 6,839.7 s.
 - The final binary `rustc` invocation ran with `--crate-type bin -C opt-level=3
   -C lto=thin -C codegen-units=16 -C debuginfo=line-tables-only`; monitor rows
-  show `rustc.exe:21348` compiling the app lib from 11:48:41 to 11:49:12 and
+  show `rustc.exe:21348` compiling the app lib from 11:48:41 to 11:49:02 and
   `rustc.exe:49856` (thin LTO binary) from 11:49:12 through 13:41:46, with
   `link.exe:51256` visible 13:41:25–13:41:36.
 - Memory (monitor `E:\solidcraft-m0-02b\warm-monitor.csv`: 657 lines = header +
