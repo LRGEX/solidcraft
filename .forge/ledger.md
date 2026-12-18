@@ -1,7 +1,7 @@
 # SolidCraft cloud projects
 
 ## Current position
-- 2026-12-18 — User locked the personal OneDrive specification and authorized Batch 1. Baseline pinned. Windows build evidence pending.
+- 2026-12-18 — M0-01 accepted on dev at 51d4e23e86. Baseline dbdaf90bae pinned. Windows build evidence pending.
 
 ## Standing rules
 - Follow .forge/cloud-spec.md, CLAUDE.md and AGENTS.md. Work only in LRGEX/solidcraft. Upstream is read-only. Fetch and rehearse merges locally. Never open upstream issues or PRs, comment or push.
@@ -35,14 +35,13 @@
 - M1 personal OneDrive sync, then M2 project browser and revision history. See the locked spec.
 
 ## Next action
-1. `M0-01` — Pin the Windows fork baseline and document where cloud integration belongs.
-2. `M0-02` — Build and launch the untouched Windows app and measure cold and incremental builds.
-3. `M0-03` — Trace save, open, linked files, meshes and existing UI controls for cloud projects.
-4. `M0-04` — Add permanent desktop cloud integration boundaries and isolate OneDrive behind a Rust interface.
-5. `M0-05` — Generate a thumbnail and interactive GLB preview from a two-part assembly without changing it.
-6. `M0-06` — Register fork changes and test local saves, reopening and preview integrity.
-7. `M0-07` — Rehearse a clean upstream merge, a deliberate conflict and recovery in a disposable clone.
-8. `M0-08` — Check upstream weekly or on request and produce a tested Windows installer only for changed code.
+1. `M0-02` — Build and launch the untouched Windows app and measure cold and incremental builds.
+2. `M0-03` — Trace save, open, linked files, meshes and existing UI controls for cloud projects.
+3. `M0-04` — Add permanent desktop cloud integration boundaries and isolate OneDrive behind a Rust interface.
+4. `M0-05` — Generate a thumbnail and interactive GLB preview from a two-part assembly without changing it.
+5. `M0-06` — Register fork changes and test local saves, reopening and preview integrity.
+6. `M0-07` — Rehearse a clean upstream merge, a deliberate conflict and recovery in a disposable clone.
+7. `M0-08` — Check upstream weekly or on request and produce a tested Windows installer only for changed code.
 
 ## Metrics
-- No accepted items yet.
+- 2026-12-18 — M0-01 · accepted after one correction · CI in progress · three Codex calls, 89.7 s, cost unreported.
