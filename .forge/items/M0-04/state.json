@@ -1,0 +1,83 @@
+{
+  "state": "escalated",
+  "tier": 2,
+  "mode": "full",
+  "attempts": {
+    "gate1": 2,
+    "audit": 0
+  },
+  "history": [
+    {
+      "ts": "2026-12-18T10:57:17.367Z",
+      "from": "-",
+      "to": "queued",
+      "why": "init (kind: code)"
+    },
+    {
+      "ts": "2026-12-18T10:57:17.371Z",
+      "from": "queued",
+      "to": "investigating",
+      "why": "start"
+    },
+    {
+      "ts": "2026-12-18T10:57:17.583Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "spawn-baseline investigator ce02c512a53ba0f76cccadd25424d02105ac5e9d"
+    },
+    {
+      "ts": "2026-12-18T10:57:17.589Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "spawn 01-investigator (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T10:57:17.590Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "ledger-baseline 228a1589158ea73dc5571fc389b178e1bd5de9ebd270b697010af00212ce4182"
+    },
+    {
+      "ts": "2026-12-18T11:02:14.635Z",
+      "from": "investigating",
+      "to": "gate1_pending",
+      "why": "investigation complete (packet(s) ready)"
+    },
+    {
+      "ts": "2026-12-18T11:03:02.497Z",
+      "from": "gate1_pending",
+      "to": "investigating",
+      "why": "gate1 REJECT: Incomplete TEST-CMD coverage. Add `control_job::` and `file_load_ui_tests::` to the UI filters and `cargo xtask wasm` to the guards. The current commands miss background control saves, open-path importer tests and wasm compatibility. [decision 02]"
+    },
+    {
+      "ts": "2026-12-18T11:03:02.692Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "spawn-baseline investigator ce02c512a53ba0f76cccadd25424d02105ac5e9d"
+    },
+    {
+      "ts": "2026-12-18T11:03:02.699Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "spawn 03-investigator (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T11:03:02.700Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "ledger-baseline 228a1589158ea73dc5571fc389b178e1bd5de9ebd270b697010af00212ce4182"
+    },
+    {
+      "ts": "2026-12-18T11:08:36.302Z",
+      "from": "investigating",
+      "to": "gate1_pending",
+      "why": "investigation complete (packet(s) ready)"
+    },
+    {
+      "ts": "2026-12-18T11:09:10.690Z",
+      "from": "gate1_pending",
+      "to": "escalated",
+      "why": "gate1 rejected twice (last: The item’s TEST-CMD omits `control_job::`, `file_load_ui_tests::` and `cargo xtask wasm`. Add all three before building.) [decision 04]"
+    }
+  ]
+}
