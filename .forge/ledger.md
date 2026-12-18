@@ -1,7 +1,7 @@
 # SolidCraft cloud projects
 
 ## Current position
-- 2026-12-18 — M0-02-r accepted and pushed as eee442defc. Cold Windows build and sample round-trip verified. M0-03 next. Warm timing remains open.
+- 2026-12-18 — M0-03 accepted and pushed at 5728a88379. Integration map reviewed. Warm rebuild M0-02b next, then M0-04.
 
 ## Standing rules
 - runner synced to d3855c2 on 2026-12-18. F301 nudge confirmed. Keep the local four-hour builder limit through M0-02b, then review it.
@@ -37,15 +37,15 @@
 - M1 personal OneDrive sync, then M2 project browser and revision history. See the locked spec.
 
 ## Next action
-1. `M0-03` — Trace save, open, linked files, meshes and existing UI controls for cloud projects.
-2. `M0-02b` — Measure warm rebuild separately. The cold build and relink together exceed one builder session.
-3. `M0-04` — Refine crate and importer checks using M0-03 before implementing the permanent cloud interface.
-4. `M0-05` — Generate a thumbnail and interactive GLB preview from a two-part assembly without changing it.
-5. `M0-06` — Register fork changes and test local saves, reopening and preview integrity.
-6. `M0-07` — Rehearse a clean upstream merge, a deliberate conflict and recovery in a disposable clone.
-7. `M0-08` — Check upstream weekly or on request and produce a tested Windows installer only for changed code.
+1. `M0-02b` — Measure warm rebuild separately. The cold build and relink together exceed one builder session.
+2. `M0-04` — Verify proposed package names and test coverage at Gate 1 before building the permanent cloud interface.
+3. `M0-05` — Generate a thumbnail and interactive GLB preview from a two-part assembly without changing it.
+4. `M0-06` — Register fork changes and test local saves, reopening and preview integrity.
+5. `M0-07` — Rehearse a clean upstream merge, a deliberate conflict and recovery in a disposable clone.
+6. `M0-08` — Check upstream weekly or on request and produce a tested Windows installer only for changed code.
 
 ## Metrics
 - 2026-12-18 — M0-01 · accepted after one correction · CI later failed in Clippy · three Codex calls, 89.7 s, cost unreported.
 - 2026-12-18 — M0-02 escalated. Gate 1 took 31.4 s, cost unreported. CI failed in Clippy with E0463. No successful baseline yet.
 - 2026-12-18 — M0-02-r accepted. Cold 12,942 s, sample round-trip passed. Warm rebuild split per Gate 2. Two Codex calls took 97.3 s, cost unreported. Full suite pending.
+- 2026-12-18 — M0-03 accepted. Integration map reviewed against save_job.rs and control.rs. Two Codex calls took 98.3 s, cost unreported. Docs only, suite pending.
