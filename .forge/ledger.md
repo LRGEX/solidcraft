@@ -1,10 +1,10 @@
 # SolidCraft cloud projects
 
 ## Current position
-- 2026-12-18 — M0-02 escalated after incomplete release linking. Fork branch escalated/M0-02 preserves d26cba0896. M0-02-r will retry with a longer local builder limit.
+- 2026-12-18 — M0-02-r accepted and pushed as eee442defc. Cold Windows build and sample round-trip verified. M0-03 next. Warm timing remains open.
 
 ## Standing rules
-- runner synced to d3855c2 on 2026-12-18. Use shared default roles. Check the local builder timeout after M0-02-r.
+- runner synced to d3855c2 on 2026-12-18. F301 nudge confirmed. Keep the local four-hour builder limit through M0-02b, then review it.
 - Follow .forge/cloud-spec.md, CLAUDE.md and AGENTS.md. Work only in LRGEX/solidcraft. Upstream is read-only. Fetch and rehearse merges locally. Never open upstream issues or PRs, comment or push.
 - Forge works on dev. Keep main stable. No changes to Forge itself. Give the user a specification for the Forge Architect if needed.
 - Use Codex GPT-6.3 Astra medium at both gates, including tier 2. Use Pi with OpenCode Go DeepSeek V4.1 Flash for all roles.
@@ -24,9 +24,10 @@
 | Step | Type | Items | Depends | Status | Note |
 |---|---|---|---|---|---|
 | 1 | item | M0-01 |  | | Pin the Windows fork baseline and document where cloud integration belongs |
-| 2 | item | M0-02>M0-02-r | 1 | | Build and launch the untouched Windows app and measure cold and incremental builds |
+| 2 | item | M0-02>M0-02-r | 1 | | Build and launch the untouched Windows app and measure the cold build |
 | 3 | item | M0-03 | 2 | | Trace save, open, linked files, meshes and existing UI controls for cloud projects |
-| 4 | item | M0-04 | 3 | | Add permanent desktop cloud integration boundaries and isolate OneDrive behind a Rust interface |
+| 3b | item | M0-02b | 2 | | Measure the warm rebuild in a separate builder session |
+| 4 | item | M0-04 | 3, 3b | | Add permanent desktop cloud integration boundaries and isolate OneDrive behind a Rust interface |
 | 5 | item | M0-05 | 4 | | Generate a thumbnail and interactive GLB preview from a two-part assembly without changing it |
 | 6 | item | M0-06 | 5 | | Register fork changes and test local saves, reopening and preview integrity |
 | 7 | item | M0-07 | 6 | | Rehearse a clean upstream merge, a deliberate conflict and recovery in a disposable clone |
@@ -36,8 +37,8 @@
 - M1 personal OneDrive sync, then M2 project browser and revision history. See the locked spec.
 
 ## Next action
-1. `M0-02-r` — Measure cold and warm Windows builds and verify launch, save and reopen.
-2. `M0-03` — Trace save, open, linked files, meshes and existing UI controls for cloud projects.
+1. `M0-03` — Trace save, open, linked files, meshes and existing UI controls for cloud projects.
+2. `M0-02b` — Measure warm rebuild separately. The cold build and relink together exceed one builder session.
 3. `M0-04` — Refine crate and importer checks using M0-03 before implementing the permanent cloud interface.
 4. `M0-05` — Generate a thumbnail and interactive GLB preview from a two-part assembly without changing it.
 5. `M0-06` — Register fork changes and test local saves, reopening and preview integrity.
@@ -47,3 +48,4 @@
 ## Metrics
 - 2026-12-18 — M0-01 · accepted after one correction · CI later failed in Clippy · three Codex calls, 89.7 s, cost unreported.
 - 2026-12-18 — M0-02 escalated. Gate 1 took 31.4 s, cost unreported. CI failed in Clippy with E0463. No successful baseline yet.
+- 2026-12-18 — M0-02-r accepted. Cold 12,942 s, sample round-trip passed. Warm rebuild split per Gate 2. Two Codex calls took 97.3 s, cost unreported. Full suite pending.
