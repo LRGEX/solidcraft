@@ -1,0 +1,113 @@
+{
+  "state": "accepted",
+  "tier": 1,
+  "mode": "full",
+  "attempts": {
+    "gate1": 0,
+    "audit": 0
+  },
+  "history": [
+    {
+      "ts": "2026-12-18T08:44:13.990Z",
+      "from": "-",
+      "to": "queued",
+      "why": "init (kind: docs)"
+    },
+    {
+      "ts": "2026-12-18T08:44:13.994Z",
+      "from": "queued",
+      "to": "investigating",
+      "why": "start"
+    },
+    {
+      "ts": "2026-12-18T08:44:14.191Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "spawn-baseline investigator 72cc5197b282989b4386ed6ae8ce89d59644e353"
+    },
+    {
+      "ts": "2026-12-18T08:44:14.197Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "spawn 01-investigator (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T08:44:14.198Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "ledger-baseline a3b98da03f6c47a40aeb376b2913cc06236e81cf4d0e9b578d762b2d8b89319e"
+    },
+    {
+      "ts": "2026-12-18T08:46:05.595Z",
+      "from": "investigating",
+      "to": "gate1_pending",
+      "why": "investigation complete (packet(s) ready)"
+    },
+    {
+      "ts": "2026-12-18T08:46:47.610Z",
+      "from": "gate1_pending",
+      "to": "building",
+      "why": "gate1 APPROVE [decision 02]"
+    },
+    {
+      "ts": "2026-12-18T08:46:47.653Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn-baseline builder 72cc5197b282989b4386ed6ae8ce89d59644e353"
+    },
+    {
+      "ts": "2026-12-18T08:46:47.698Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn 03-builder (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T08:46:47.699Z",
+      "from": "building",
+      "to": "building",
+      "why": "ledger-baseline a3b98da03f6c47a40aeb376b2913cc06236e81cf4d0e9b578d762b2d8b89319e"
+    },
+    {
+      "ts": "2026-12-18T10:52:23.044Z",
+      "from": "building",
+      "to": "building",
+      "why": "job cleanup: terminated lingering role processes (50632 C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\vctip.exe)"
+    },
+    {
+      "ts": "2026-12-18T10:52:23.428Z",
+      "from": "building",
+      "to": "auditing",
+      "why": "built 72cc5197b282989b4386ed6ae8ce89d59644e353..42ec1ea8eb0b37320f65c1a00f3559c27e33db6b (docs: 1 files, no fail-before)"
+    },
+    {
+      "ts": "2026-12-18T10:52:23.865Z",
+      "from": "auditing",
+      "to": "auditing",
+      "why": "spawn-baseline auditor 42ec1ea8eb0b37320f65c1a00f3559c27e33db6b"
+    },
+    {
+      "ts": "2026-12-18T10:52:23.871Z",
+      "from": "auditing",
+      "to": "auditing",
+      "why": "spawn 04-auditor (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T10:52:23.873Z",
+      "from": "auditing",
+      "to": "auditing",
+      "why": "ledger-baseline a3b98da03f6c47a40aeb376b2913cc06236e81cf4d0e9b578d762b2d8b89319e"
+    },
+    {
+      "ts": "2026-12-18T10:55:01.810Z",
+      "from": "auditing",
+      "to": "gate2_pending",
+      "why": "audit ACCEPT — packet ready for gate2"
+    },
+    {
+      "ts": "2026-12-18T10:55:55.917Z",
+      "from": "gate2_pending",
+      "to": "accepted",
+      "why": "gate2 APPROVE [decision 05]"
+    }
+  ]
+}
