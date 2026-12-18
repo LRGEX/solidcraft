@@ -42,6 +42,8 @@ impl Class {
 /// prefix.
 pub const TABLE: &[(&str, Class)] = &[
     // SolidCraft's shared maths on plain values: every feature crate's, and no kernel's (cad-values only)
+    // provider-neutral cloud storage boundary (no workspace dependencies)
+    ("cloud", Class::Layer(0)),
     ("math", Class::Layer(0)),
     ("geom", Class::Layer(0)),
     ("kernel-services", Class::Layer(0)),

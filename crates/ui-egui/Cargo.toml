@@ -40,6 +40,8 @@ cad-geom = { workspace = true }
 # Security-scoped bookmarks of opened files and linked designs (Mac App Store build, #26091);
 # does nothing in any other build.
 solidcraft-bookmarks = { workspace = true }
+# Provider-neutral cloud boundary; always installed, signed out for local use.
+solidcraft-cloud = { workspace = true }
 solidcraft-feature-weld = { workspace = true }
 solidcraft-feature-frames = { workspace = true }
 solidcraft-feature-cell-grid = { workspace = true }

@@ -371,7 +371,14 @@ fn adopt_off_screen(app: &mut SolveApp, command: &str, copy: &Session) -> Option
             crate::edit_in_place::on_file_saved(app, path, &copy.doc);
         }
     }
-    crate::control::post_design_saved_for(app, &copy.document_id, copy.path.clone(), copy.disk, None);
+    crate::control::post_design_saved_for(
+        app,
+        &copy.document_id,
+        copy.path.clone(),
+        copy.disk,
+        None,
+        crate::cloud::Origin::Background,
+    );
     copy.path.clone()
 }
 
@@ -736,7 +743,8 @@ fn adopt_saved_metadata(app: &mut SolveApp, uid: u64, document_id: &str, previou
     if let Some(owner) = owner {
         crate::home::remember_session(&mut app.home, owner);
     }
-    crate::control::post_design_saved_for(app, document_id, path.clone(), disk, previous_path);
+    let origin = if is_active { crate::cloud::Origin::Active } else { crate::cloud::Origin::Background };
+    crate::control::post_design_saved_for(app, document_id, path.clone(), disk, previous_path, origin);
     path
 }
 
@@ -1005,7 +1013,8 @@ pub(crate) fn run_save_all(app: &mut SolveApp, p: &Value) -> Result<Value, Strin
         }
     }
     for (doc_id, path, disk, previous) in saved_events {
-        crate::control::post_design_saved_for(app, &doc_id, path, disk, previous);
+        let origin = if app.session.document_id == doc_id { crate::cloud::Origin::Active } else { crate::cloud::Origin::Background };
+        crate::control::post_design_saved_for(app, &doc_id, path, disk, previous, origin);
     }
     let saved_paths: Vec<String> = saved.iter().map(|s| s.path.clone()).collect();
     report_save_all_status(app, &saved_paths, &skipped_entries, &errors, 0);
@@ -2074,6 +2083,76 @@ mod tests {
         let owner_b = crate::documents::open_sessions(&h.app).into_iter().find(|s| s.uid == uid_b).unwrap();
         assert_eq!(owner_b.path.as_deref(), path_b.to_str(), "design B must adopt its saved path");
         assert!(!owner_b.is_dirty(), "design B must become clean");
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn off_screen_tab_save_notifies_cloud_observer_once() {
+        static WATCH: crate::control::DocumentWatch = crate::control::DocumentWatch::new();
+        let mut h = crate::scenario::Harness::new();
+        h.app.design_watch = &WATCH;
+        h.app.home.open = false;
+        h.app.run("solid.box", json!({"length": 10, "width": 10, "height": 10})).unwrap();
+        let path_a = h.dir.join("CloudOffA.sc");
+        h.app.run("file.save_as", json!({"path": path_a.to_string_lossy()})).unwrap();
+        h.app.run("solid.sphere", json!({"diameter": 4})).unwrap();
+        crate::documents::new_tab(&mut h.app);
+        h.app.run("solid.sphere", json!({"diameter": 8})).unwrap();
+        let document_b = h.app.session.document_id.clone();
+        let path_b = h.dir.join("CloudOffB.sc");
+        let (tx, rx) = std::sync::mpsc::channel();
+        let mut copy_b = h.app.session.scratch();
+        let result = copy_b.execute("file.save_as", &json!({"path": path_b.to_string_lossy()}));
+        assert!(result.is_ok(), "{result:?}");
+        tx.send((copy_b, result)).unwrap();
+        crate::documents::switch(&mut h.app, 0);
+        let recorder = crate::cloud::Recorder::new();
+        h.app.cloud = crate::cloud::Cloud::with_observer(Box::new(recorder.clone()));
+        h.app.saving = Some(super::Saving::single("file.save_as", rx, Default::default()));
+        super::tick(&mut h.app, false);
+        assert!(!WATCH.subscribed());
+        let events = recorder.saved();
+        assert_eq!(events.len(), 1, "{events:?}");
+        assert_eq!(events[0].document_id, document_b);
+        assert_eq!(events[0].path.as_deref(), path_b.to_str());
+        assert_eq!(events[0].origin, crate::cloud::Origin::Background);
+        let owner_b = crate::documents::open_sessions(&h.app).into_iter().find(|s| s.document_id == document_b).unwrap();
+        assert!(!owner_b.is_dirty());
+        assert!(h.app.session.is_dirty(), "the active design is untouched");
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn closed_tab_save_notifies_cloud_observer_once() {
+        static WATCH: crate::control::DocumentWatch = crate::control::DocumentWatch::new();
+        let mut h = crate::scenario::Harness::new();
+        h.app.design_watch = &WATCH;
+        h.app.home.open = false;
+        h.app.run("solid.box", json!({"length": 10, "width": 10, "height": 10})).unwrap();
+        crate::documents::new_tab(&mut h.app);
+        h.app.run("solid.sphere", json!({"diameter": 8})).unwrap();
+        let document_b = h.app.session.document_id.clone();
+        let path_b = h.dir.join("CloudClosedB.sc");
+        let (tx, rx) = std::sync::mpsc::channel();
+        let mut copy_b = h.app.session.scratch();
+        let result = copy_b.execute("file.save_as", &json!({"path": path_b.to_string_lossy()}));
+        assert!(result.is_ok(), "{result:?}");
+        tx.send((copy_b, result)).unwrap();
+        // The tab closes while its save worker is still writing; the saved copy lands in recents.
+        crate::documents::close(&mut h.app, 1, true);
+        assert!(crate::documents::open_sessions(&h.app).iter().all(|s| s.document_id != document_b));
+        let recorder = crate::cloud::Recorder::new();
+        h.app.cloud = crate::cloud::Cloud::with_observer(Box::new(recorder.clone()));
+        h.app.saving = Some(super::Saving::single("file.save_as", rx, Default::default()));
+        super::tick(&mut h.app, false);
+        assert!(!WATCH.subscribed());
+        let events = recorder.saved();
+        assert_eq!(events.len(), 1, "{events:?}");
+        assert_eq!(events[0].document_id, document_b);
+        assert_eq!(events[0].path.as_deref(), path_b.to_str());
+        assert!(events[0].previous_path.is_none(), "{events:?}");
+        assert_eq!(events[0].origin, crate::cloud::Origin::Background);
+        assert!(path_b.exists());
     }
 
     /// An agent's save sent through the control channel, run as `run_control` runs it: on the

@@ -6785,6 +6785,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "solidcraft-cloud"
+version = "0.67.1"
+
+[[package]]
 name = "solidcraft-color"
 version = "0.67.1"
 
@@ -7573,6 +7577,7 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "solidcraft-bookmarks",
+ "solidcraft-cloud",
  "solidcraft-color",
  "solidcraft-control",
  "solidcraft-control-egui",
