@@ -10,15 +10,15 @@ boundaries for cloud integration. It records no build or launch result.
 |---|---|---|
 | `main` / `origin/main` | `dbdaf90bae72c43232a34de54225f803f116dc90` | Fork release baseline; stable `main` |
 | cached `upstream/main` | `e9b7d4e95d5f8b7b14340bd4392707bfa109b595` | Read-only upstream reference; 10 commits ahead of the baseline, 0 commits behind |
-| `dev` | `961668d8fd36bd27748856429efd7d99c0f1877c` | Forge development branch; 3 commits ahead of the baseline |
+| `dev` at pinning (pre-M0-01) | `961668d8fd36bd27748856429efd7d99c0f1877c` | Forge development branch tip before this document's commit; 3 commits ahead of the baseline. A branch tip is not immutable: later Forge commits advance it |
 
 The baseline equals local `main` and `origin/main`. It is an ancestor of
 cached `upstream/main` (`git merge-base main upstream/main` is
 `dbdaf90bae72c43232a34de54225f803f116dc90`; `git rev-list --count
 dbdaf90bae72c43232a34de54225f803f116dc90..upstream/main` is `10`). It is also
-the merge base of `main` and `dev`; `main..dev` contains the three Forge/spec
-commits. Cached `upstream/main` may be stale: this pinning performed no fetch
-or other network operation.
+the merge base of `main` and `dev`; at pinning, `main..dev` contained the three
+Forge/spec commits before this document's commit. Cached `upstream/main` may be
+stale: this pinning performed no fetch or other network operation.
 
 ## Remote roles
 
@@ -94,8 +94,12 @@ and `CLAUDE.md`:
   or push upstream. Roles perform no network or remote operations.
 - Do not edit Forge files. Leave Git publication to the runner.
 - Preserve geometry, solver, native formats and ordinary saves. Keep ordinary
-  local saves independent of cloud services, and expose cloud operations only
-  when signed in.
+  local saves independent of cloud services. Keep SolidCraft branding and local
+  behavior, and build cloud projects into every Windows desktop release: always
+  expose the feature using existing UI controls, icons, theme, terminology and
+  layout, with no toggle, compile-out switch, new workspace, title-bar additions
+  or custom widgets. Keep Projects permanently visible and require sign-in only
+  to perform cloud operations; prove permanent integration works signed out.
 - Keep desktop integration edits in a documented list of upstream files.
   Independent Rust crates hold the project index, SQLite queue, revision
   manifests, preview conversion and provider adapters. Keep SDK types out of
