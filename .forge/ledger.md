@@ -1,7 +1,7 @@
 # SolidCraft cloud projects
 
 ## Current position
-- 2026-12-18 — M0-04 escalated before building. Both Gate 1 decisions identified missing checks. M0-04-r corrects the test scope on dev.
+- 2026-12-18 — M0-04-r passed Gate 1 but escalated after idle timeouts. Unverified code preserved at 9623254521 on escalated/M0-04-r. Retry M0-04-r-r next.
 
 ## Standing rules
 - runner synced to d3855c2 on 2026-12-18. F301 nudge confirmed. Keep the four-hour local builder limit for Rust work. Use the CI profile for focused checks.
@@ -27,7 +27,7 @@
 | 2 | item | M0-02>M0-02-r | 1 | | Build and launch the untouched Windows app and measure the cold build |
 | 3 | item | M0-03 | 2 | | Trace save, open, linked files, meshes and existing UI controls for cloud projects |
 | 3b | item | M0-02b | 2 | | Measure the warm rebuild in a separate builder session |
-| 4 | item | M0-04>M0-04-r | 3, 3b | | Add permanent desktop cloud integration boundaries and isolate OneDrive behind a Rust interface |
+| 4 | item | M0-04>M0-04-r>M0-04-r-r | 3, 3b | | Add permanent desktop cloud integration boundaries and isolate OneDrive behind a Rust interface |
 | 5 | item | M0-05 | 4 | | Generate a thumbnail and interactive GLB preview from a two-part assembly without changing it |
 | 6 | item | M0-06 | 5 | | Register fork changes and test local saves, reopening and preview integrity |
 | 7 | item | M0-07 | 6 | | Rehearse a clean upstream merge, a deliberate conflict and recovery in a disposable clone |
@@ -37,7 +37,7 @@
 - M1 personal OneDrive sync, then M2 project browser and revision history. See the locked spec.
 
 ## Next action
-1. `M0-04-r` — Implement the permanent cloud interface after Gate 1 reviews the corrected checks.
+1. `M0-04-r-r` — Review the recovered implementation and complete all eight checks with two Cargo jobs.
 2. `M0-05` — Generate a thumbnail and interactive GLB preview from a two-part assembly without changing it.
 3. `M0-06` — Register fork changes and test local saves, reopening and preview integrity.
 4. `M0-07` — Rehearse a clean upstream merge, a deliberate conflict and recovery in a disposable clone.
@@ -50,3 +50,4 @@
 - 2026-12-18 — M0-03 accepted. Integration map reviewed against save_job.rs and control.rs. Two Codex calls took 98.3 s, cost unreported. Docs only, suite pending.
 - 2026-12-18 — M0-02b accepted. Warm release rebuild 6,828 s. Gate 2 timestamp corrected from raw CSV. Two Codex calls took 95.2 s, cost unreported. Suite pending.
 - 2026-12-18 — M0-04 escalated. Architect item error. Omitted control_job, file_load_ui_tests and wasm. No build ran. Two Codex calls took 81.4 s, cost unreported. Retry M0-04-r.
+- 2026-12-18 — M0-04-r escalated after four 900 s stalls. Gate 1 approved in 33.6 s, cost unreported. Three cloud unit tests passed. UI build interrupted. Local idle limit now 3600 s and test limit 7200 s.
