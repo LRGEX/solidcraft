@@ -1,0 +1,149 @@
+{
+  "state": "escalated",
+  "tier": 1,
+  "mode": "full",
+  "attempts": {
+    "gate1": 0,
+    "audit": 1
+  },
+  "history": [
+    {
+      "ts": "2026-12-18T01:20:22.226Z",
+      "from": "-",
+      "to": "queued",
+      "why": "init (kind: docs)"
+    },
+    {
+      "ts": "2026-12-18T01:20:22.232Z",
+      "from": "queued",
+      "to": "investigating",
+      "why": "start"
+    },
+    {
+      "ts": "2026-12-18T01:20:24.129Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "spawn-baseline investigator ac08cb909a83e9554571e2b2eb8ff13992852aaa"
+    },
+    {
+      "ts": "2026-12-18T01:20:24.140Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "spawn 01-investigator (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T01:20:24.142Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "ledger-baseline f9934e1e8c3baa623435ea68520bc204203814915bb0af93939265bca185ca6d"
+    },
+    {
+      "ts": "2026-12-18T01:29:12.445Z",
+      "from": "investigating",
+      "to": "gate1_pending",
+      "why": "investigation complete (packet(s) ready)"
+    },
+    {
+      "ts": "2026-12-18T01:29:44.355Z",
+      "from": "gate1_pending",
+      "to": "building",
+      "why": "gate1 APPROVE [decision 02]"
+    },
+    {
+      "ts": "2026-12-18T01:29:44.403Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn-baseline builder ac08cb909a83e9554571e2b2eb8ff13992852aaa"
+    },
+    {
+      "ts": "2026-12-18T01:29:44.455Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn 03-builder (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T01:29:44.457Z",
+      "from": "building",
+      "to": "building",
+      "why": "ledger-baseline f9934e1e8c3baa623435ea68520bc204203814915bb0af93939265bca185ca6d"
+    },
+    {
+      "ts": "2026-12-18T02:29:45.306Z",
+      "from": "building",
+      "to": "building",
+      "why": "kill builder 03: timeout (3600 s), tool-wait, last command: sleep 90; date; pwsh -NoProfile -Command \"\\$p=Get-Process -Id 52024 -ErrorAction SilentlyContinue; if(\\$p){'builder run…, 60 s since the last log line"
+    },
+    {
+      "ts": "2026-12-18T02:29:45.680Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn 04-builder (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T02:29:45.682Z",
+      "from": "building",
+      "to": "building",
+      "why": "ledger-baseline f9934e1e8c3baa623435ea68520bc204203814915bb0af93939265bca185ca6d"
+    },
+    {
+      "ts": "2026-12-18T03:27:19.920Z",
+      "from": "building",
+      "to": "auditing",
+      "why": "built ac08cb909a83e9554571e2b2eb8ff13992852aaa..d26cba0896d440254dedf3be83251f119aa3e0a0 (docs: 1 files, no fail-before)"
+    },
+    {
+      "ts": "2026-12-18T03:27:20.392Z",
+      "from": "auditing",
+      "to": "auditing",
+      "why": "spawn-baseline auditor d26cba0896d440254dedf3be83251f119aa3e0a0"
+    },
+    {
+      "ts": "2026-12-18T03:27:20.401Z",
+      "from": "auditing",
+      "to": "auditing",
+      "why": "spawn 05-auditor (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T03:27:20.403Z",
+      "from": "auditing",
+      "to": "auditing",
+      "why": "ledger-baseline f9934e1e8c3baa623435ea68520bc204203814915bb0af93939265bca185ca6d"
+    },
+    {
+      "ts": "2026-12-18T03:35:06.770Z",
+      "from": "auditing",
+      "to": "correcting",
+      "why": "audit REJECT: incomplete fix — cold build, launch open/save/reopen verification and warm-cache rebuild were not completed or measured; the session-timeout blocker is recorded honestly but the item's core evidence is still missing."
+    },
+    {
+      "ts": "2026-12-18T03:35:06.772Z",
+      "from": "correcting",
+      "to": "building",
+      "why": "correcting after audit/gate2 REJECT"
+    },
+    {
+      "ts": "2026-12-18T03:35:06.828Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn-baseline builder d26cba0896d440254dedf3be83251f119aa3e0a0"
+    },
+    {
+      "ts": "2026-12-18T03:35:06.882Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn 06-builder (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T03:35:06.884Z",
+      "from": "building",
+      "to": "building",
+      "why": "ledger-baseline f9934e1e8c3baa623435ea68520bc204203814915bb0af93939265bca185ca6d"
+    },
+    {
+      "ts": "2026-12-18T04:18:47.205Z",
+      "from": "building",
+      "to": "escalated",
+      "why": "builder contract: result's last line is not DONE <sha>"
+    }
+  ]
+}
