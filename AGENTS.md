@@ -1,9 +1,11 @@
 # SolidCraft: instructions for agents
 
-SolidCraft: clean-room Rust parametric CAD. Hard rules and skill router. Humans: CONTRIBUTING.md.
+Clean-room Rust CAD. See CONTRIBUTING.md, ROADMAP.md and docs/architecture.md.
 
 ## Start here
-Work: ROADMAP.md, CONTRIBUTING.md ("Where help is wanted most"), `help wanted`, `good first issue`, `needs-triage`. Architecture: `docs/architecture.md`.
+Forge Architect: read CLAUDE.md first.
+Load E:/forge-runner/skill/SKILL.md for the Forge loop.
+Resume from .forge/ledger.md after checking forge status.
 
 ## Hard rules (what enforces each)
 - Title-bar items, new modes, non-kit UI, gamed checks: never accepted; ask the owner first: `.agents/skills/solidcraft-contributing/SKILL.md`.
@@ -25,7 +27,7 @@ Work: ROADMAP.md, CONTRIBUTING.md ("Where help is wanted most"), `help wanted`, 
 - New UI strings go in `assets/locales/pending/<slug>.json`, ATTRIBUTION rows in `attribution/pending/<slug>.md`: `cargo xtask lists`.
 - UX defaults change only after a maintainer talk (legacy value, tool options, `Changes a default:`); "fixes" check settings: `.agents/skills/solidcraft-repro-first/SKILL.md`.
 - Regression tests in existing area files, never per-bug files (#3226).
-- Check open PRs, claim by draft (lowest number wins), one topic, English, newcomer-readable title, own screenshots for visible UI/model changes: `.agents/skills/solidcraft-contributing/SKILL.md`.
+- Check fork PRs, claim by earliest draft, one topic, English, newcomer-readable title, own screenshots for visible UI/model changes: `.agents/skills/solidcraft-contributing/SKILL.md`.
 - Before pushing: `cargo xtask ci`, which runs what your change needs. `cargo xtask skills` checks router and both skill folders.
 
 ## Skills: read the one for your task
