@@ -1,6 +1,9 @@
 {
   "gate": {
-    "mode": "manual"
+    "mode": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "medium"
   },
+  "models": "opencode-go/deepseek-v4.1-flash",
   "branch": "dev"
 }
