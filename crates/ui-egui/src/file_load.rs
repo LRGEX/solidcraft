@@ -2806,6 +2806,8 @@ fn behind(app: &mut SolveApp, mut running: Running) {
     let request = &running.request;
     let key = format!("file:{}", request.serial);
     let uid = made.session.uid;
+    let opened_document_id = made.session.document_id.clone();
+    let opened_read_only = made.session.read_only;
     // The design keeps the folders its caller may use, as one shown at once does (`land_now`).
     app.docs.opening_scope = request.link_scope();
     let opened = match request.new_tab_at {
@@ -2826,6 +2828,16 @@ fn behind(app: &mut SolveApp, mut running: Running) {
                 app.home.add_recent(&request.path);
                 crate::documents::opened_behind(app, uid);
                 crate::documents::design_opened(app, &request.path);
+                crate::cloud::opened(
+                    app,
+                    crate::cloud::OpenedDesign::from_reply(
+                        opened_document_id,
+                        &request.path,
+                        opened_read_only,
+                        &result,
+                        crate::cloud::Origin::Background,
+                    ),
+                );
             }
             if rebind_agent_tab
                 && let Some(turn) = opened_turn.as_ref()
@@ -3023,6 +3035,8 @@ fn land_now(app: &mut SolveApp, mut running: Running) {
                     request.answer(r);
                 }
                 Ok(made) if opens || running.matches(&app.session) => 'open: {
+                    let opened_document_id = made.session.document_id.clone();
+                    let opened_read_only = made.session.read_only;
                     // Not meshed yet: framing it while it goes in must not mesh it here.
                     app.open_meshing_next = true;
                     crate::frame_watch::step(app, "before the open");
@@ -3183,6 +3197,16 @@ fn land_now(app: &mut SolveApp, mut running: Running) {
                     }
                     if request.kind == Kind::Open {
                         crate::documents::design_opened(app, &request.path);
+                        crate::cloud::opened(
+                            app,
+                            crate::cloud::OpenedDesign::from_reply(
+                                opened_document_id,
+                                &request.path,
+                                opened_read_only,
+                                &made.result,
+                                crate::cloud::Origin::Active,
+                            ),
+                        );
                         // A drawing file opens the design it draws on the drawing.
                         if let Some(id) =
                             made.result.pointer("/drawing_file/drawing").and_then(Value::as_str).and_then(solidcraft_engine::doc::ids::decode)

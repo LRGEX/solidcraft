@@ -1,0 +1,10 @@
+[package]
+name = "solidcraft-cloud"
+description = "SolidCraft: provider-neutral cloud storage boundary and signed-out OneDrive adapter"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true

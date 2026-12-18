@@ -45,6 +45,7 @@ mod browser_search_tests;
 mod brush_3d;
 pub mod canvas;
 mod card_resize;
+pub(crate) mod cloud;
 pub mod cli_link;
 #[cfg(test)]
 mod colour_tokens_tests;
@@ -1475,6 +1476,8 @@ pub struct SolveApp {
     /// Where the control channel's design events go ([`control::publish_design`]): the shared
     /// channel, or a test's own.
     pub(crate) design_watch: &'static control::DocumentWatch,
+    /// Permanent cloud observer, installed unconditionally and independent of `design_watch`.
+    pub(crate) cloud: cloud::Cloud,
     /// The open designs as the last frame with a subscriber saw them (`document_id`, path,
     /// read-only); `None` while nobody is subscribed.
     pub(crate) open_designs_seen: Option<Vec<(String, Option<String>, bool)>>,
@@ -1822,6 +1825,7 @@ impl SolveApp {
             frame_watch: Default::default(),
             docs: documents::Documents::default(),
             design_watch: &control::DOCUMENT_WATCH,
+            cloud: cloud::Cloud::installed(),
             open_designs_seen: None,
             view_window_drag: view_window_drag::State::default(),
             view_windows: view_windows::Windows::default(),
@@ -2483,7 +2487,7 @@ impl SolveApp {
         }
         if matches!(id, "file.save" | "file.save_as") && r.is_ok() {
             let document_id = self.session.document_id.clone();
-            control::post_design_saved(self, &document_id, saved_from);
+            control::post_programmatic_saved(self, &document_id, saved_from);
         }
         let r = r.map(|mut reply| {
             if let Some(event) = finished_sketch
@@ -3154,6 +3158,16 @@ impl SolveApp {
                         && let Some(path) = self.session.path.clone()
                     {
                         documents::design_opened(self, &path);
+                        cloud::opened(
+                            self,
+                            cloud::OpenedDesign::from_reply(
+                                self.session.document_id.clone(),
+                                &path,
+                                self.session.read_only,
+                                v,
+                                cloud::Origin::Programmatic,
+                            ),
+                        );
                     }
                 }
                 if matches!(id, "file.save" | "file.save_as") {

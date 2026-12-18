@@ -3406,3 +3406,27 @@ fn each_file_kind_opens_at_its_own_starting_point() {
     assert!(!w.app.session.assembling());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+#[cfg(all(not(target_arch = "wasm32"), any(target_arch = "x86_64", target_arch = "aarch64")))]
+fn file_import_landing_notifies_cloud_observer_once() {
+    static WATCH: crate::control::DocumentWatch = crate::control::DocumentWatch::new();
+    let mut h = crate::scenario::Harness::new();
+    h.app.design_watch = &WATCH;
+    h.app.home.open = false;
+    let path = importer_with_expected_options(&mut h, json!({"size": 7}));
+    remember_importer(&mut h, true);
+    let recorder = crate::cloud::Recorder::new();
+    h.app.cloud = crate::cloud::Cloud::with_observer(Box::new(recorder.clone()));
+    let (reply, _) = h.call_queued(
+        "engine.execute",
+        json!({"command": "file.import", "params": {"path": path, "options": {"size": 7}}}),
+    );
+    assert_eq!(reply["ok"], true, "{reply}");
+    assert!(!WATCH.subscribed());
+    let opened = recorder.opened();
+    assert_eq!(opened.len(), 1, "{opened:?}");
+    assert_eq!(opened[0].origin, crate::cloud::Origin::Active);
+    assert_eq!(opened[0].document_id, h.app.session.document_id);
+    assert!(crate::documents::same_path(&opened[0].path, &path));
+}
