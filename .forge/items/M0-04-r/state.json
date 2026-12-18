@@ -1,0 +1,185 @@
+{
+  "state": "escalated",
+  "tier": 2,
+  "mode": "full",
+  "attempts": {
+    "gate1": 0,
+    "audit": 0
+  },
+  "history": [
+    {
+      "ts": "2026-12-18T11:10:56.033Z",
+      "from": "-",
+      "to": "queued",
+      "why": "init (kind: code)"
+    },
+    {
+      "ts": "2026-12-18T11:10:56.037Z",
+      "from": "queued",
+      "to": "investigating",
+      "why": "start"
+    },
+    {
+      "ts": "2026-12-18T11:10:56.227Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "spawn-baseline investigator 262e1722d5c1ed9196f7501806a6ca098a6c24dd"
+    },
+    {
+      "ts": "2026-12-18T11:10:56.233Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "spawn 01-investigator (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T11:10:56.234Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "ledger-baseline 374128e63c9ed7078e47f5ee9d64b23b9222ccbcdfcb1bf5151c72cd9c2271a9"
+    },
+    {
+      "ts": "2026-12-18T11:15:00.379Z",
+      "from": "investigating",
+      "to": "gate1_pending",
+      "why": "investigation complete (packet(s) ready)"
+    },
+    {
+      "ts": "2026-12-18T11:15:34.371Z",
+      "from": "gate1_pending",
+      "to": "gate1_pending",
+      "why": "tier 2 user co-approval not needed: USER-SPEC .forge/cloud-spec.md (locked 2026-12-18)"
+    },
+    {
+      "ts": "2026-12-18T11:15:34.372Z",
+      "from": "gate1_pending",
+      "to": "building",
+      "why": "gate1 APPROVE [decision 02]"
+    },
+    {
+      "ts": "2026-12-18T11:15:34.415Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn-baseline builder 262e1722d5c1ed9196f7501806a6ca098a6c24dd"
+    },
+    {
+      "ts": "2026-12-18T11:15:34.461Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn 03-builder (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T11:15:34.462Z",
+      "from": "building",
+      "to": "building",
+      "why": "ledger-baseline 374128e63c9ed7078e47f5ee9d64b23b9222ccbcdfcb1bf5151c72cd9c2271a9"
+    },
+    {
+      "ts": "2026-12-18T11:37:25.551Z",
+      "from": "building",
+      "to": "building",
+      "why": "stall (session log 2026-12-18T11-15-34-933Z_01a288dd-4f94-77b9-b7ba-64ca5f5a9949.jsonl idle for 900s)"
+    },
+    {
+      "ts": "2026-12-18T11:37:25.553Z",
+      "from": "building",
+      "to": "building",
+      "why": "kill builder 03: stall (900 s), tool-wait, last command: cd \"E:/Local coding projects/solidcraft\" && CARGO_BUILD_JOBS=2 cargo test --locked --profile ci -j 2 -p solidcraft-ui-e…, 900 s since the last log line"
+    },
+    {
+      "ts": "2026-12-18T11:37:28.382Z",
+      "from": "building",
+      "to": "building",
+      "why": "leftovers stashed (forge M0-04-r 03 leftovers; kept as evidence, never applied; 16 files, +850/-11)"
+    },
+    {
+      "ts": "2026-12-18T11:37:28.497Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn 04-builder (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T11:37:28.500Z",
+      "from": "building",
+      "to": "building",
+      "why": "ledger-baseline 374128e63c9ed7078e47f5ee9d64b23b9222ccbcdfcb1bf5151c72cd9c2271a9"
+    },
+    {
+      "ts": "2026-12-18T12:22:30.144Z",
+      "from": "building",
+      "to": "building",
+      "why": "stall (session log 2026-12-18T11-37-29-050Z_01a288f1-5cd7-7629-a070-1cafbdc55af5.jsonl idle for 900s)"
+    },
+    {
+      "ts": "2026-12-18T12:22:30.146Z",
+      "from": "building",
+      "to": "building",
+      "why": "kill builder 04: stall (900 s), tool-wait, last command: cd \"E:/Local coding projects/solidcraft\" && python - <<'PY' from pathlib import Path p=Path('crates/ui-egui/src/cloud.r…, 904 s since the last log line"
+    },
+    {
+      "ts": "2026-12-18T12:22:32.608Z",
+      "from": "building",
+      "to": "building",
+      "why": "leftovers stashed (forge M0-04-r 04 leftovers; kept as evidence, never applied; 15 files, +994/-17)"
+    },
+    {
+      "ts": "2026-12-18T12:22:32.697Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn 05-builder (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T12:22:32.699Z",
+      "from": "building",
+      "to": "building",
+      "why": "ledger-baseline 374128e63c9ed7078e47f5ee9d64b23b9222ccbcdfcb1bf5151c72cd9c2271a9"
+    },
+    {
+      "ts": "2026-12-18T12:57:44.075Z",
+      "from": "building",
+      "to": "building",
+      "why": "stall (session log 2026-12-18T12-22-33-247Z_01a2891a-a01e-745d-b16a-ec54adb7ebb3.jsonl idle for 900s)"
+    },
+    {
+      "ts": "2026-12-18T12:57:44.076Z",
+      "from": "building",
+      "to": "building",
+      "why": "kill builder 05: stall (900 s), tool-wait, last command: cargo test --locked --profile ci -j 2 -p solidcraft-ui-egui --lib --no-run, 900 s since the last log line"
+    },
+    {
+      "ts": "2026-12-18T12:57:46.599Z",
+      "from": "building",
+      "to": "building",
+      "why": "leftovers stashed (forge M0-04-r 05 leftovers; kept as evidence, never applied; 14 files, +948/-0)"
+    },
+    {
+      "ts": "2026-12-18T12:57:46.688Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn 06-builder (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T12:57:46.690Z",
+      "from": "building",
+      "to": "building",
+      "why": "ledger-baseline 374128e63c9ed7078e47f5ee9d64b23b9222ccbcdfcb1bf5151c72cd9c2271a9"
+    },
+    {
+      "ts": "2026-12-18T13:32:38.410Z",
+      "from": "building",
+      "to": "building",
+      "why": "stall (session log 2026-12-18T12-57-47-151Z_01a2893a-e18f-7015-87e7-9534b4e8db95.jsonl idle for 900s)"
+    },
+    {
+      "ts": "2026-12-18T13:32:38.412Z",
+      "from": "building",
+      "to": "building",
+      "why": "kill builder 06: stall (900 s), tool-wait, last command: cd \"E:/Local coding projects/solidcraft\" && CARGO_BUILD_JOBS=2 cargo test --locked --profile ci -j 2 -p solidcraft-ui-e…, 901 s since the last log line"
+    },
+    {
+      "ts": "2026-12-18T13:32:38.490Z",
+      "from": "building",
+      "to": "escalated",
+      "why": "builder did not finish after 3 continues (last attempt: stall — session log 2026-12-18T12-57-47-151Z_01a2893a-e18f-7015-87e7-9534b4e8db95.jsonl…)"
+    }
+  ]
+}
