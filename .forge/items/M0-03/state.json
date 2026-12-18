@@ -1,0 +1,107 @@
+{
+  "state": "accepted",
+  "tier": 1,
+  "mode": "full",
+  "attempts": {
+    "gate1": 0,
+    "audit": 0
+  },
+  "history": [
+    {
+      "ts": "2026-12-18T08:25:25.364Z",
+      "from": "-",
+      "to": "queued",
+      "why": "init (kind: docs)"
+    },
+    {
+      "ts": "2026-12-18T08:25:25.368Z",
+      "from": "queued",
+      "to": "investigating",
+      "why": "start"
+    },
+    {
+      "ts": "2026-12-18T08:25:25.580Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "spawn-baseline investigator c5ef14e55a84815f7af158b5413057fe60a96cc7"
+    },
+    {
+      "ts": "2026-12-18T08:25:25.586Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "spawn 01-investigator (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T08:25:25.587Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "ledger-baseline f909e485701d452df9f5fbfa625c7083cfbb307a205a3fc146886c9b3d71eb12"
+    },
+    {
+      "ts": "2026-12-18T08:33:12.834Z",
+      "from": "investigating",
+      "to": "gate1_pending",
+      "why": "investigation complete (packet(s) ready)"
+    },
+    {
+      "ts": "2026-12-18T08:33:57.496Z",
+      "from": "gate1_pending",
+      "to": "building",
+      "why": "gate1 APPROVE [decision 02]"
+    },
+    {
+      "ts": "2026-12-18T08:33:57.560Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn-baseline builder c5ef14e55a84815f7af158b5413057fe60a96cc7"
+    },
+    {
+      "ts": "2026-12-18T08:33:57.607Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn 03-builder (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T08:33:57.609Z",
+      "from": "building",
+      "to": "building",
+      "why": "ledger-baseline f909e485701d452df9f5fbfa625c7083cfbb307a205a3fc146886c9b3d71eb12"
+    },
+    {
+      "ts": "2026-12-18T08:39:42.598Z",
+      "from": "building",
+      "to": "auditing",
+      "why": "built c5ef14e55a84815f7af158b5413057fe60a96cc7..01bc56038ae7def6663ca535608e00d54497cb71 (docs: 1 files, no fail-before)"
+    },
+    {
+      "ts": "2026-12-18T08:39:43.049Z",
+      "from": "auditing",
+      "to": "auditing",
+      "why": "spawn-baseline auditor 01bc56038ae7def6663ca535608e00d54497cb71"
+    },
+    {
+      "ts": "2026-12-18T08:39:43.056Z",
+      "from": "auditing",
+      "to": "auditing",
+      "why": "spawn 04-auditor (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T08:39:43.059Z",
+      "from": "auditing",
+      "to": "auditing",
+      "why": "ledger-baseline f909e485701d452df9f5fbfa625c7083cfbb307a205a3fc146886c9b3d71eb12"
+    },
+    {
+      "ts": "2026-12-18T08:42:07.759Z",
+      "from": "auditing",
+      "to": "gate2_pending",
+      "why": "audit ACCEPT — packet ready for gate2"
+    },
+    {
+      "ts": "2026-12-18T08:43:02.287Z",
+      "from": "gate2_pending",
+      "to": "accepted",
+      "why": "gate2 APPROVE [decision 05]"
+    }
+  ]
+}
