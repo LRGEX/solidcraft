@@ -204,7 +204,7 @@ fn synchronous_save_all_notifies_cloud_observer_once_per_saved_tab() {
     assert!(same_file(b.path.as_deref(), &path_b));
 }
 
-fn linked_assembly(h: &mut Harness) -> (std::path::PathBuf, std::path::PathBuf) {
+fn linked_assembly(h: &mut Harness, linked_bodies: bool) -> (std::path::PathBuf, std::path::PathBuf) {
     let part = h.dir.join("cloud_bracket.scprt");
     let mut p = solidcraft_engine_app::session();
     p.execute("solid.box", &json!({"length": 10, "width": 10, "height": 10, "body_name": "Bracket"})).unwrap();
@@ -213,14 +213,14 @@ fn linked_assembly(h: &mut Harness) -> (std::path::PathBuf, std::path::PathBuf) 
     let mut a = solidcraft_engine_app::session();
     a.execute("file.save_as", &json!({"path": assembly})).unwrap();
     a.execute("component.insert_design", &json!({"path": part})).unwrap();
-    a.execute("file.save", &json!({})).unwrap();
+    a.execute("file.save", &json!({"linked_bodies": linked_bodies})).unwrap();
     (part, assembly)
 }
 
 #[test]
 fn linked_open_notifies_cloud_observer_once() {
     let (mut h, recorder) = harness_with_recorder();
-    let (_part, assembly) = linked_assembly(&mut h);
+    let (_part, assembly) = linked_assembly(&mut h, true);
     h.app.open_chosen_file(&assembly.to_string_lossy());
     h.settle();
     let events = recorder.opened();
@@ -237,7 +237,7 @@ fn linked_open_notifies_cloud_observer_once() {
 #[test]
 fn missing_link_open_notifies_cloud_observer_with_warning() {
     let (mut h, recorder) = harness_with_recorder();
-    let (part, assembly) = linked_assembly(&mut h);
+    let (part, assembly) = linked_assembly(&mut h, false);
     std::fs::remove_file(&part).unwrap();
     h.app.open_chosen_file(&assembly.to_string_lossy());
     h.settle();
@@ -267,7 +267,7 @@ fn failed_open_notifies_no_cloud_observer() {
 #[test]
 fn programmatic_open_and_insert_notify_cloud_observer_correctly() {
     let (mut h, recorder) = harness_with_recorder();
-    let (_part, assembly) = linked_assembly(&mut h);
+    let (_part, assembly) = linked_assembly(&mut h, true);
     h.app.open_chosen_file(&assembly.to_string_lossy());
     h.settle();
     recorder.clear();
