@@ -5,5 +5,15 @@
     "effort": "medium"
   },
   "models": "opencode-go/deepseek-v4.1-flash",
-  "branch": "dev"
+  "branch": "dev",
+  "failBefore": {
+    "testPaths": [
+      "(^|/)(test|tests|__tests__|spec)/",
+      "[.](test|spec)[.]|_test[.]go$|-test[.](ts|tsx|mts|cts|js|jsx|mjs|cjs)$",
+      "(^|/)([^/]+_)?tests?[.]rs$"
+    ],
+    "loadErrorPatterns": [
+      "error\\[E0433\\]: cannot find `cloud` in the crate root"
+    ]
+  }
 }

@@ -1,10 +1,11 @@
 # SolidCraft cloud projects
 
 ## Current position
-- 2026-12-18 — M0-04-r passed Gate 1 but escalated after idle timeouts. Unverified code preserved at 9623254521 on escalated/M0-04-r. Retry M0-04-r-r next.
+- 2026-12-19 — M0-04-r-r escalated on a zero-test pre-fix run. Implementation preserved at e13b40d90d. M0-04-r-r-r will verify the importer in a pre-existing test module.
 
 ## Standing rules
-- runner synced to d3855c2 on 2026-12-18. F301 nudge confirmed. Keep the four-hour local builder limit for Rust work. Use the CI profile for focused checks.
+- Use E:/SolidCraft-builds/Build-SolidCraft.ps1 for new isolated Windows release builds. Preserve shared caches and successful targets. Keep failure logs outside disposable targets.
+- runner synced to d3855c2 on 2026-12-18. F301 nudge confirmed. Allow six hours locally for M0-04-r-r-r including its isolated compile. Review after acceptance. Use the CI profile for focused checks.
 - Follow .forge/cloud-spec.md, CLAUDE.md and AGENTS.md. Work only in LRGEX/solidcraft. Upstream is read-only. Fetch and rehearse merges locally. Never open upstream issues or PRs, comment or push.
 - Forge works on dev. Keep main stable. No changes to Forge itself. Give the user a specification for the Forge Architect if needed.
 - Use Codex GPT-6.3 Astra medium at both gates, including tier 2. Use Pi with OpenCode Go DeepSeek V4.1 Flash for all roles.
@@ -27,7 +28,7 @@
 | 2 | item | M0-02>M0-02-r | 1 | | Build and launch the untouched Windows app and measure the cold build |
 | 3 | item | M0-03 | 2 | | Trace save, open, linked files, meshes and existing UI controls for cloud projects |
 | 3b | item | M0-02b | 2 | | Measure the warm rebuild in a separate builder session |
-| 4 | item | M0-04>M0-04-r>M0-04-r-r | 3, 3b | | Add permanent desktop cloud integration boundaries and isolate OneDrive behind a Rust interface |
+| 4 | item | M0-04>M0-04-r>M0-04-r-r>M0-04-r-r-r | 3, 3b | | Add permanent desktop cloud integration boundaries and isolate OneDrive behind a Rust interface |
 | 5 | item | M0-05 | 4 | | Generate a thumbnail and interactive GLB preview from a two-part assembly without changing it |
 | 6 | item | M0-06 | 5 | | Register fork changes and test local saves, reopening and preview integrity |
 | 7 | item | M0-07 | 6 | | Rehearse a clean upstream merge, a deliberate conflict and recovery in a disposable clone |
@@ -37,7 +38,7 @@
 - M1 personal OneDrive sync, then M2 project browser and revision history. See the locked spec.
 
 ## Next action
-1. `M0-04-r-r` — Review the recovered implementation and complete all eight checks with two Cargo jobs.
+1. `M0-04-r-r-r` — Reuse the corrected implementation and verify Rust test discovery, both save regressions and all eight checks.
 2. `M0-05` — Generate a thumbnail and interactive GLB preview from a two-part assembly without changing it.
 3. `M0-06` — Register fork changes and test local saves, reopening and preview integrity.
 4. `M0-07` — Rehearse a clean upstream merge, a deliberate conflict and recovery in a disposable clone.
@@ -51,3 +52,4 @@
 - 2026-12-18 — M0-02b accepted. Warm release rebuild 6,828 s. Gate 2 timestamp corrected from raw CSV. Two Codex calls took 95.2 s, cost unreported. Suite pending.
 - 2026-12-18 — M0-04 escalated. Architect item error. Omitted control_job, file_load_ui_tests and wasm. No build ran. Two Codex calls took 81.4 s, cost unreported. Retry M0-04-r.
 - 2026-12-18 — M0-04-r escalated after four 900 s stalls. Gate 1 approved in 33.6 s, cost unreported. Three cloud unit tests passed. UI build interrupted. Local idle limit now 3600 s and test limit 7200 s.
+- 2026-12-19 — M0-04-r-r escalated. Project configuration missed Rust test files. Pre-fix build took 220 min 14 s but ran no matching test. Gate 1 took 44.8 s, cost unreported. Three cloud and 324 UI tests passed on the implementation. Remaining checks pending.

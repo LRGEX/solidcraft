@@ -6,3 +6,5 @@
 - L5 M0-02b warm-monitor.csv and verification script — A release relink took 113 min 48 s. Use focused CI-profile checks for development. Wait for the expected document before inspecting a launch.
 - L6 M0-04 Gate 1 and control.rs:2607 — Background control saves bypass post_design_saved_for. Cover control_job and file_load_ui_tests explicitly. Layer 0 additions require the wasm guard.
 - L7 M0-04-r state.json and control_job.rs — Monitor long Cargo builds with short log checks. A failed background save must preserve dirty state even when it posts no event.
+- L8 M0-04-r-r/05-failbefore.result.md — Confirm that a copied Rust regression is declared by the original module tree. Cargo can exit successfully with zero tests. Verify exact counts.
+- L9 M0-04-r-r/04-builder.result.md — Missing-link fixtures must save linked_bodies: false. Check-only metadata does not replace compiled test artifacts.
