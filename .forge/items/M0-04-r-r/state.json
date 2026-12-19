@@ -1,0 +1,107 @@
+{
+  "state": "escalated",
+  "tier": 2,
+  "mode": "full",
+  "attempts": {
+    "gate1": 0,
+    "audit": 0
+  },
+  "history": [
+    {
+      "ts": "2026-12-18T13:34:30.713Z",
+      "from": "-",
+      "to": "queued",
+      "why": "init (kind: code)"
+    },
+    {
+      "ts": "2026-12-18T13:34:30.716Z",
+      "from": "queued",
+      "to": "investigating",
+      "why": "start"
+    },
+    {
+      "ts": "2026-12-18T13:34:30.905Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "spawn-baseline investigator ca3490add3ca487b50a0597f82b1dd7a68383e5b"
+    },
+    {
+      "ts": "2026-12-18T13:34:30.911Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "spawn 01-investigator (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T13:34:30.913Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "ledger-baseline 1535657cadf01a76badb23757268ac13889c34a29e436bf6d9c666d7cd0b4cda"
+    },
+    {
+      "ts": "2026-12-18T13:54:17.043Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "job cleanup: terminated lingering role processes (3508 C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\vctip.exe)"
+    },
+    {
+      "ts": "2026-12-18T13:54:17.256Z",
+      "from": "investigating",
+      "to": "gate1_pending",
+      "why": "investigation complete (packet(s) ready)"
+    },
+    {
+      "ts": "2026-12-18T13:55:02.464Z",
+      "from": "gate1_pending",
+      "to": "gate1_pending",
+      "why": "tier 2 user co-approval not needed: USER-SPEC .forge/cloud-spec.md (locked 2026-12-18)"
+    },
+    {
+      "ts": "2026-12-18T13:55:02.465Z",
+      "from": "gate1_pending",
+      "to": "building",
+      "why": "gate1 APPROVE [decision 02]"
+    },
+    {
+      "ts": "2026-12-18T13:55:02.506Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn-baseline builder ca3490add3ca487b50a0597f82b1dd7a68383e5b"
+    },
+    {
+      "ts": "2026-12-18T13:55:02.551Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn 03-builder (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T13:55:02.552Z",
+      "from": "building",
+      "to": "building",
+      "why": "ledger-baseline 1535657cadf01a76badb23757268ac13889c34a29e436bf6d9c666d7cd0b4cda"
+    },
+    {
+      "ts": "2026-12-18T17:55:03.689Z",
+      "from": "building",
+      "to": "building",
+      "why": "kill builder 03: timeout (14400 s), model-wait, last command: none, 2 s since the last log line"
+    },
+    {
+      "ts": "2026-12-18T17:55:04.032Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn 04-builder (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-18T17:55:04.033Z",
+      "from": "building",
+      "to": "building",
+      "why": "ledger-baseline 1535657cadf01a76badb23757268ac13889c34a29e436bf6d9c666d7cd0b4cda"
+    },
+    {
+      "ts": "2026-12-19T01:19:04.285Z",
+      "from": "building",
+      "to": "escalated",
+      "why": "test cannot fail (REGRESSION-CMD passed at the pre-fix commit ca3490ad)"
+    }
+  ]
+}
