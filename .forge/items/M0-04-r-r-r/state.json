@@ -1,0 +1,155 @@
+{
+  "state": "escalated",
+  "tier": 2,
+  "mode": "full",
+  "attempts": {
+    "gate1": 0,
+    "audit": 1
+  },
+  "history": [
+    {
+      "ts": "2026-12-19T01:22:13.841Z",
+      "from": "-",
+      "to": "queued",
+      "why": "init (kind: code)"
+    },
+    {
+      "ts": "2026-12-19T01:22:13.844Z",
+      "from": "queued",
+      "to": "investigating",
+      "why": "start"
+    },
+    {
+      "ts": "2026-12-19T01:22:14.075Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "spawn-baseline investigator 21e5c8048ac01a66b0e12da9cbed2b17bd0bb8e2"
+    },
+    {
+      "ts": "2026-12-19T01:22:14.084Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "spawn 01-investigator (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-19T01:22:14.086Z",
+      "from": "investigating",
+      "to": "investigating",
+      "why": "ledger-baseline 1e61cc6c3114a580feac154f9c3258e1f0f283a07839fd482c22d85e56eeb0d8"
+    },
+    {
+      "ts": "2026-12-19T01:27:37.295Z",
+      "from": "investigating",
+      "to": "gate1_pending",
+      "why": "investigation complete (packet(s) ready)"
+    },
+    {
+      "ts": "2026-12-19T01:28:20.458Z",
+      "from": "gate1_pending",
+      "to": "gate1_pending",
+      "why": "tier 2 user co-approval not needed: USER-SPEC .forge/cloud-spec.md (locked 2026-12-18)"
+    },
+    {
+      "ts": "2026-12-19T01:28:20.460Z",
+      "from": "gate1_pending",
+      "to": "building",
+      "why": "gate1 APPROVE [decision 02]"
+    },
+    {
+      "ts": "2026-12-19T01:28:20.514Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn-baseline builder 21e5c8048ac01a66b0e12da9cbed2b17bd0bb8e2"
+    },
+    {
+      "ts": "2026-12-19T01:28:20.572Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn 03-builder (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-19T01:28:20.574Z",
+      "from": "building",
+      "to": "building",
+      "why": "ledger-baseline 1e61cc6c3114a580feac154f9c3258e1f0f283a07839fd482c22d85e56eeb0d8"
+    },
+    {
+      "ts": "2026-12-19T06:37:32.279Z",
+      "from": "building",
+      "to": "building",
+      "why": "job cleanup: terminated lingering role processes (43932 C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\vctip.exe)"
+    },
+    {
+      "ts": "2026-12-19T06:38:21.985Z",
+      "from": "building",
+      "to": "auditing",
+      "why": "built 21e5c8048ac01a66b0e12da9cbed2b17bd0bb8e2..1915a38a31b31b1e42b5aae1d0ace34230aef9fa (fail-before ok)"
+    },
+    {
+      "ts": "2026-12-19T06:38:22.744Z",
+      "from": "auditing",
+      "to": "auditing",
+      "why": "spawn-baseline auditor 1915a38a31b31b1e42b5aae1d0ace34230aef9fa"
+    },
+    {
+      "ts": "2026-12-19T06:38:22.749Z",
+      "from": "auditing",
+      "to": "auditing",
+      "why": "spawn 05-auditor (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-19T06:38:22.751Z",
+      "from": "auditing",
+      "to": "auditing",
+      "why": "ledger-baseline 1e61cc6c3114a580feac154f9c3258e1f0f283a07839fd482c22d85e56eeb0d8"
+    },
+    {
+      "ts": "2026-12-19T06:46:59.994Z",
+      "from": "auditing",
+      "to": "correcting",
+      "why": "audit REJECT: blocker — pre-fix fail-before evidence is a workspace manifest error from copied `crates/cloud/src/tests.rs` (zero tests run), not the required E0433 for the missing cloud module."
+    },
+    {
+      "ts": "2026-12-19T06:46:59.995Z",
+      "from": "correcting",
+      "to": "building",
+      "why": "correcting after audit/gate2 REJECT"
+    },
+    {
+      "ts": "2026-12-19T06:47:00.052Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn-baseline builder 1915a38a31b31b1e42b5aae1d0ace34230aef9fa"
+    },
+    {
+      "ts": "2026-12-19T06:47:00.106Z",
+      "from": "building",
+      "to": "building",
+      "why": "spawn 06-builder (model opencode-go/deepseek-v4.1-flash)"
+    },
+    {
+      "ts": "2026-12-19T06:47:00.108Z",
+      "from": "building",
+      "to": "building",
+      "why": "ledger-baseline 1e61cc6c3114a580feac154f9c3258e1f0f283a07839fd482c22d85e56eeb0d8"
+    },
+    {
+      "ts": "2026-12-19T08:16:58.906Z",
+      "from": "building",
+      "to": "building",
+      "why": "job cleanup: terminated lingering role processes (672 C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\vctip.exe)"
+    },
+    {
+      "ts": "2026-12-21T02:37:51.545Z",
+      "from": "building",
+      "to": "building",
+      "why": "built 1915a38a31b31b1e42b5aae1d0ace34230aef9fa..266105f772a62a9389824f2ac296713cc1de934d (recovered correction commit after power failure, fail-before verification incomplete)"
+    },
+    {
+      "ts": "2026-12-21T02:37:51.547Z",
+      "from": "building",
+      "to": "escalated",
+      "why": "USER PAUSE — owner confirmed all processes stopped after power failure. Parked for new PC. Verification incomplete, no rerun authorized."
+    }
+  ]
+}

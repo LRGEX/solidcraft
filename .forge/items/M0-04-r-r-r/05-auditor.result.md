@@ -1,0 +1,25 @@
+Q1 — Does it fix the item completely?
+Claim: Implementation is complete and all post-fix checks pass, but the required pre-fix regression evidence FAILS its Gate 1 criterion.
+- Product root cause fixed: boundary crate `crates/cloud` (Layer 0, `crates/cloud/src/lib.rs:117-155` trait; signed-out `onedrive.rs:15-57`; fake `fake.rs`), unconditionally installed on every `SolveApp` (`crates/ui-egui/src/lib.rs:1829`, `cloud.rs:70-96`), observer dispatch independent of `DocumentWatch` (`crates/ui-egui/src/control.rs:174-190` runs `cloud::saved` before `watch.subscribed()`; `control.rs:2628-2658` covers `post_background_saved`). Completion paths wired: off-screen/closed-tab `save_job.rs:374`, async Save All `save_job.rs:747`, sync Save All `save_job.rs:1017`, programmatic save `lib.rs:2490`→`control.rs:149`, opens `file_load.rs:2831,3200`, programmatic open `lib.rs:3161`. Dispatch is queue-only (`cloud.rs:142-158` worker thread); failures/panics are swallowed (`cloud.rs:77-90`), local results unchanged.
+- Fail-before mode FAIL: `04-failbefore.result.md` before run exits 101 with `failed to load manifest for workspace member ...\crates\cloud ... failed to read ...\crates\cloud\Cargo.toml` — not `error[E0433]: cannot find \`cloud\` in the crate root`. Cause: fail-before copies `crates/cloud/src/tests.rs`, creating directory `crates/cloud/`, which matches workspace `members = ["crates/*"]` (`Cargo.toml:3`) with no manifest. Zero tests were compiled/run pre-fix. This violates Gate 1 (“Require pre-fix evidence of E0433 for the missing cloud module in the copied importer test”) and the recovery record (“Verify the before evidence names the missing cloud module in the copied test, not unrelated errors”). The test itself would target the defect (pre-fix `lib.rs:328` declares `mod file_load_ui_tests`; copied test references `crate::cloud` absent pre-fix), but the recorded proof is vacuous. NEW-TESTS-CMD before run has the same manifest error.
+
+Commands + results (ran myself, `-j 2 --locked --profile ci`; no `.forge` edits):
+- Primary exact `file_load_ui_tests::file_import_landing_notifies_cloud_observer_once`: 1 passed, 0 failed, 11416 filtered.
+- Both save regressions by exact name: `unsubscribed_save_reaches_cloud_observer_once` 1 passed; `unsubscribed_background_control_save_notifies_cloud_observer_once` 1 passed.
+- `p solidcraft-ui-egui --lib -- save_job:: file_load:: control:: cloud:: control_job:: file_load_ui_tests::`: 324 passed, 5 ignored, 11088 filtered.
+- `p solidcraft-cloud --lib`: 3 passed. NEW-TESTS-CMD: 3 + 14 = 17 passed, 0 failed.
+- Engine filter: 418 passed, 7 ignored. Doc spline: 1 passed. `cargo check -p solidcraft --all-targets`: exit 0 (1 existing dead-code warning).
+- `cargo xtask layers`: exit 0 (73 crates); `cargo xtask skills`: exit 0. Wasm guard includes cloud via `xtask/src/layers.rs:46` + `xtask/src/main.rs:802-817`; direct `cargo check -p solidcraft-cloud --target wasm32-unknown-unknown` exit 0. `clang` is absent on this host, so full `cargo xtask wasm` fails at pre-existing `rquickjs-sys` (builder documented exit 1).
+
+Test-quality note: Tests are level B via `Harness` with a real observer fake (`Recorder` fails/records) and rejecting `FakeProvider`; cover active, background control, off-screen, closed-tab, async/sync Save All, programmatic, importer landing, linked/missing-link/failed open, dirty-state preservation, observer failure. Missing-link fixture uses `linked_bodies: false`. No tautological asserts found. NEW-TESTS-CMD covers all 17 new tests across the copied files.
+
+Q2 — Findings
+- **Blocker**: fail-before evidence is a workspace manifest load failure (zero tests run), not the mandated E0433 in the copied importer test. `crates/cloud/src/tests.rs` being copied creates an incomplete workspace member under the `crates/*` glob. Rerun fail-before with the new crate's tests inline in `lib.rs` (or a copy policy that skips nonexistent crate dirs) to produce the required E0433 evidence.
+- **Minor**: `FakeProvider::add_project` (`crates/cloud/src/fake.rs:45`) ignores `signed_out` despite its doc comment; test-only.
+- **Minor**: `cargo xtask wasm` cannot pass on this host (no `clang`; pre-existing `rquickjs-sys` build requirement), not caused by this diff.
+
+## LESSONS PROPOSED
+- [runner] Fail-before copied `crates/cloud/src/tests.rs` into a tree lacking `crates/cloud/Cargo.toml`; `members = ["crates/*"]` then failed workspace manifest loading (exit 101, zero tests) and the runner still recorded “fail-before ok”. Skip copied test paths whose parent crate has no manifest, or reject manifest-load failures as fail-before proof.
+- [project] A new crate's tests in a separate `src/tests.rs` create that crate directory during fail-before copying; inline new-crate tests in `lib.rs` so pre-fix evidence reaches the actual `error[E0433]` compile error.
+
+VERDICT: REJECT: blocker — pre-fix fail-before evidence is a workspace manifest error from copied `crates/cloud/src/tests.rs` (zero tests run), not the required E0433 for the missing cloud module.

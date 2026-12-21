@@ -1,7 +1,7 @@
 # SolidCraft cloud projects
 
 ## Current position
-- 2026-12-19 — M0-04-r-r escalated on a zero-test pre-fix run. Implementation preserved at e13b40d90d. M0-04-r-r-r will verify the importer in a pre-existing test module.
+- 2026-12-21 — USER PAUSE. M0-04-r-r-r parked as escalated after power failure. The owner confirmed all processes stopped. Stale lock released. Code remains on forge/M0-04-r-r-r at 266105f772. Item history is on dev.
 
 ## Standing rules
 - Use E:/SolidCraft-builds/Build-SolidCraft.ps1 for new isolated Windows release builds. Preserve shared caches and successful targets. Keep failure logs outside disposable targets.
@@ -38,11 +38,12 @@
 - M1 personal OneDrive sync, then M2 project browser and revision history. See the locked spec.
 
 ## Next action
-1. `M0-04-r-r-r` — Reuse the corrected implementation and verify Rust test discovery, both save regressions and all eight checks.
-2. `M0-05` — Generate a thumbnail and interactive GLB preview from a two-part assembly without changing it.
-3. `M0-06` — Register fork changes and test local saves, reopening and preview integrity.
-4. `M0-07` — Rehearse a clean upstream merge, a deliberate conflict and recovery in a disposable clone.
-5. `M0-08` — Check upstream weekly or on request and produce a tested Windows installer only for changed code.
+1. USER PAUSE — Do not resume any Forge item until the user confirms the new computer is ready and authorizes resumption.
+2. `M0-04-r-r-r` — Only after release, fetch origin/dev and origin/forge/M0-04-r-r-r. Verify 266105f772 and the recovered built range before planning recovery. Tune the new PC and check clang for wasm. Correction verification, audit and Gate 2 remain outstanding. Never merge the parked branch as accepted.
+3. `M0-05` — Generate a thumbnail and interactive GLB preview from a two-part assembly without changing it.
+4. `M0-06` — Register fork changes and test local saves, reopening and preview integrity.
+5. `M0-07` — Rehearse a clean upstream merge, a deliberate conflict and recovery in a disposable clone.
+6. `M0-08` — Check upstream weekly or on request and produce a tested Windows installer only for changed code.
 
 ## Metrics
 - 2026-12-18 — M0-01 · accepted after one correction · CI later failed in Clippy · three Codex calls, 89.7 s, cost unreported.
@@ -53,3 +54,4 @@
 - 2026-12-18 — M0-04 escalated. Architect item error. Omitted control_job, file_load_ui_tests and wasm. No build ran. Two Codex calls took 81.4 s, cost unreported. Retry M0-04-r.
 - 2026-12-18 — M0-04-r escalated after four 900 s stalls. Gate 1 approved in 33.6 s, cost unreported. Three cloud unit tests passed. UI build interrupted. Local idle limit now 3600 s and test limit 7200 s.
 - 2026-12-19 — M0-04-r-r escalated. Project configuration missed Rust test files. Pre-fix build took 220 min 14 s but ran no matching test. Gate 1 took 44.8 s, cost unreported. Three cloud and 324 UI tests passed on the implementation. Remaining checks pending.
+- 2026-12-21 — M0-04-r-r-r parked by owner after interruption. The correction commit is preserved. No new build, verification or rerun performed during handoff.
