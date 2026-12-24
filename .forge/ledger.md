@@ -21,6 +21,7 @@
 ## Decisions
 - 2026-12-18 — User locked .forge/cloud-spec.md and authorized Batch 1. Product changes require explicit approval.
 
+- 2026-12-24 — Owner: sync upstream, no more work on the old version. dev is on release 0.71.0 (merged 1a545b4f83, same content as tag v0.71.0). main is unchanged. This came before the M0-07 rehearsal, which stays planned.
 - 2026-12-24 — Owner approved the smart build command. Builds keep running during games. At 95 C the load goes down and the build continues. Only a critical state stops it. The Forge pause stays.
 - 2026-12-21 — Owner approved parking after power loss. No builds or retries until the explicit release in Next action.
 
@@ -49,15 +50,16 @@
 - M1 personal OneDrive sync, then M2 project browser and revision history. See the locked spec.
 
 ## Next action
-0. OWNER HOLD 2026-12-24 — No builds or tests, also outside Forge, until the owner says go. The owner first sets up the PC (Rust files to the Dev Drive, drivers, restarts, BIOS). Then rerun the release build through E:/SolidCraft-builds/Build-SolidCraft.ps1, set the Forge time limits from E:/SolidCraft-builds/smart/history.csv, and install clang. Keep E:/SolidCraft-builds/run-84ab87bf2b994e1f8a10321841cd2daa (partly deleted by the failed build).
+0. The build hold ended on 2026-12-24 (owner: run the build). The Forge pause stays: start no item until the owner says so.
 1. USER PAUSE — Do not resume any Forge item until the user confirms the new computer is ready and authorizes resumption.
-2. `M0-04-r-r-r` — Only after release, fetch origin/dev and origin/forge/M0-04-r-r-r. Verify 266105f772 and the recovered built range before planning recovery. Tune the new PC and check clang for wasm. Correction verification, audit and Gate 2 remain outstanding. Never merge the parked branch as accepted.
+2. `M0-04-r-r-r` — Rerun on 0.71.0: reuse the diff of 266105f772. Known conflict: crates/ui-egui/src/file_load_ui_tests.rs, keep both sides. Upstream changed the save and open paths (agent saves on the save worker, background tabs), so check again that each save notifies once. Make FakeProvider::add_project respect signed_out. Use smart-cargo in TEST-CMD after a runner call test. clang is installed. Only after release, fetch origin/dev and origin/forge/M0-04-r-r-r. Verify 266105f772 and the recovered built range before planning recovery. Tune the new PC and check clang for wasm. Correction verification, audit and Gate 2 remain outstanding. Never merge the parked branch as accepted.
 3. `M0-05` — Generate a thumbnail and interactive GLB preview from a two-part assembly without changing it.
 4. `M0-06` — Register fork changes and test local saves, reopening and preview integrity.
 5. `M0-07` — Rehearse a clean upstream merge, a deliberate conflict and recovery in a disposable clone.
 6. `M0-08` — Check upstream weekly or on request and produce a tested Windows installer only for changed code.
 
 ## Metrics
+- 2026-12-24 — Sync to 0.71.0 on the new PC (Ryzen 9 9950X3D2, 64 GB). Release build 39.8 min, highest CPU 93.5 C, lowest free RAM 10 GB. Focused tests: UI 336, engine 478, document 1 passed. The first UI run had 1 failure: save_job an_agents_save_is_written_on_the_save_worker compares file sizes that can differ between two saves (upstream test, flaky). It then passed 10 of 10 runs. App save and reopen passed. xtask layers and skills passed. Not run: full suite, wasm, clippy.
 - 2026-12-18 — M0-01 · accepted after one correction · CI later failed in Clippy · three Codex calls, 89.7 s, cost unreported.
 - 2026-12-18 — M0-02 escalated. Gate 1 took 31.4 s, cost unreported. CI failed in Clippy with E0463. No successful baseline yet.
 - 2026-12-18 — M0-02-r accepted. Cold 12,942 s, sample round-trip passed. Warm rebuild split per Gate 2. Two Codex calls took 97.3 s, cost unreported. Full suite pending.

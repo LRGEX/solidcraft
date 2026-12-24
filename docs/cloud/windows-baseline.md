@@ -249,3 +249,16 @@ stderr/stdout logs); `E:\solidcraft-m0-02-r-src\`;
 `warm-out.log`, `warm-err.log`, `lib.rs.pre-edit`) and
 `E:\solidcraft-m0-02b-state\` (`first-*.json`, `reopen-*.json`,
 `comparison.json`, `sample-copy.sc`, stderr/stdout logs).
+
+## New PC, 2026-12-24
+
+AMD Ryzen 9 9950X3D2 (16 cores, 32 threads), 64 GB RAM at 6000 MT/s. Clean release builds with up to 32 jobs
+and a load that adapts to the CPU temperature:
+
+| Version | Time | Highest CPU | Lowest free RAM |
+|---|---|---|---|
+| 0.67.1 | 1,944 s (32 min 24 s) | 90.4 C | 9.4 GB |
+| 0.71.0 | 2,387 s (39 min 47 s) | 93.5 C | 10 GB |
+
+The final `rustc` run used up to 34.5 GB RAM. The 0.71.0 app started, saved the sample, reopened it and exited 0.
+Body and timeline checksums equal those recorded above.
