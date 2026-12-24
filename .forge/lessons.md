@@ -8,3 +8,4 @@
 - L7 M0-04-r state.json and control_job.rs — Monitor long Cargo builds with short log checks. A failed background save must preserve dirty state even when it posts no event.
 - L8 M0-04-r-r/05-failbefore.result.md — Confirm that a copied Rust regression is declared by the original module tree. Cargo can exit successfully with zero tests. Verify exact counts.
 - L9 M0-04-r-r/04-builder.result.md — Missing-link fixtures must save linked_bodies: false. Check-only metadata does not replace compiled test artifacts.
+- L10 M0-04-r-r-r 05-auditor — Copying a new crate test file into a pre-fix wildcard workspace creates a member without a manifest. Verify that Cargo reaches the intended regression before accepting evidence.

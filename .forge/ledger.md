@@ -1,7 +1,7 @@
 # SolidCraft cloud projects
 
 ## Current position
-- 2026-12-21 — USER PAUSE. M0-04-r-r-r parked as escalated after power failure. The owner confirmed all processes stopped. Stale lock released. Code remains on forge/M0-04-r-r-r at 266105f772. Item history is on dev.
+- 2026-12-24 — USER PAUSE. Four of nine steps accepted. M0-04-r-r-r parked as escalated after power failure. The owner confirmed all processes stopped. Stale lock released. Code remains on forge/M0-04-r-r-r at 266105f772. Item history is on dev.
 
 ## Standing rules
 - Use E:/SolidCraft-builds/Build-SolidCraft.ps1 for new isolated Windows release builds. Preserve shared caches and successful targets. Keep failure logs outside disposable targets.
@@ -20,6 +20,8 @@
 ## Decisions
 - 2026-12-18 — User locked .forge/cloud-spec.md and authorized Batch 1. Product changes require explicit approval.
 
+- 2026-12-21 — Owner approved parking after power loss. No builds or retries until the explicit release in Next action.
+
 ## Roadmap
 ### M0
 | Step | Type | Items | Depends | Status | Note |
@@ -33,6 +35,13 @@
 | 6 | item | M0-06 | 5 | | Register fork changes and test local saves, reopening and preview integrity |
 | 7 | item | M0-07 | 6 | | Rehearse a clean upstream merge, a deliberate conflict and recovery in a disposable clone |
 | 8 | item | M0-08 | 7 | | Check upstream weekly or on request and produce a tested Windows installer only for changed code |
+
+## New PC handoff
+- Read the locked .forge/cloud-spec.md, docs/cloud/fork-baseline.md, docs/cloud/integration.md and docs/cloud/windows-baseline.md. The old PC took 3 h 35 min 42 s cold and 1 h 53 min 48 s warm. Reassess jobs, storage and timeouts on the new hardware.
+- The 2026-12-21 pause record is on dev at 5cf3c3517d. The parked branch contains 1915a38a31 and the correction 266105f772. Neither commit has final approval.
+- Read .forge/items/M0-04-r-r-r/state.json, 04-failbefore.result.md, 05-auditor.result.md and 06-builder.result.md in that item folder. The original pre-fix run failed on a missing Cargo manifest. The auditor rejected that evidence. The correction inlined the new crate tests. Verify the actual missing cloud module before the fix and exactly one passing importer test afterwards.
+- The correction builder reported 3 cloud, 324 UI, 418 engine and 1 document tests passing. The full wasm check failed because clang was missing. The cloud-only wasm check passed. Full CI remains unverified. Do not count the recorded correction as an accepted item.
+- The release wrapper and .forge/runner.local.json are machine-local. Verify their availability before use. The old machine used two Cargo jobs, a six-hour builder allowance, two-hour test limit and one-hour idle limit. Recheck the Codex nudge on the new machine. See Forge inbox issues #322, #323 and #329 for prior observations.
 
 ## Backlog
 - M1 personal OneDrive sync, then M2 project browser and revision history. See the locked spec.
