@@ -9,7 +9,7 @@
 - runner synced to d3855c2 on 2026-12-18. F301 nudge confirmed. Allow six hours locally for M0-04-r-r-r including its isolated compile. Review after acceptance. Use the CI profile for focused checks.
 - Follow .forge/cloud-spec.md, CLAUDE.md and AGENTS.md. Work only in LRGEX/solidcraft. Upstream is read-only. Fetch and rehearse merges locally. Never open upstream issues or PRs, comment or push.
 - Forge works on dev. Keep main stable. No changes to Forge itself. Give the user a specification for the Forge Architect if needed.
-- Use Codex GPT-6.3 Astra medium at both gates, including tier 2. Use Pi with OpenCode Go DeepSeek V4.1 Flash for all roles.
+- Use Claude Opus 5.6 medium at both gates, including tier 2 (owner, 2026-12-24). The runner passes no model name, so the gate uses the Claude Code default model. Check that it is Opus 5.6 before a run. Use Pi with OpenCode Go DeepSeek V4.1 Flash for all roles.
 - Use backticked IDs in Next action and descriptive ITEM lines for Control Room. Review test scope before each implementation.
 
 ## Design intake
