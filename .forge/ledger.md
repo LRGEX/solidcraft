@@ -4,6 +4,7 @@
 - 2026-12-24 — USER PAUSE. Four of nine steps accepted. M0-04-r-r-r parked as escalated after power failure. The owner confirmed all processes stopped. Stale lock released. Code remains on forge/M0-04-r-r-r at 266105f772. Item history is on dev.
 
 ## Standing rules
+- Run heavy cargo commands on Ezme through E:/SolidCraft-builds/smart-cargo.cmd (same arguments as cargo, runs in the current folder, returns cargo's exit code, 75 = critical stop). It adapts the load to CPU temperature and games. Use it in role commands and new TEST-CMD lines, without `-j 2`. The release script uses it.
 - Use E:/SolidCraft-builds/Build-SolidCraft.ps1 for new isolated Windows release builds. Preserve shared caches and successful targets. Keep failure logs outside disposable targets.
 - runner synced to d3855c2 on 2026-12-18. F301 nudge confirmed. Allow six hours locally for M0-04-r-r-r including its isolated compile. Review after acceptance. Use the CI profile for focused checks.
 - Follow .forge/cloud-spec.md, CLAUDE.md and AGENTS.md. Work only in LRGEX/solidcraft. Upstream is read-only. Fetch and rehearse merges locally. Never open upstream issues or PRs, comment or push.
@@ -20,6 +21,7 @@
 ## Decisions
 - 2026-12-18 — User locked .forge/cloud-spec.md and authorized Batch 1. Product changes require explicit approval.
 
+- 2026-12-24 — Owner approved the smart build command. Builds keep running during games. At 95 C the load goes down and the build continues. Only a critical state stops it. The Forge pause stays.
 - 2026-12-21 — Owner approved parking after power loss. No builds or retries until the explicit release in Next action.
 
 ## Roadmap
@@ -47,6 +49,7 @@
 - M1 personal OneDrive sync, then M2 project browser and revision history. See the locked spec.
 
 ## Next action
+0. OWNER HOLD 2026-12-24 — No builds or tests, also outside Forge, until the owner says go. The owner first sets up the PC (Rust files to the Dev Drive, drivers, restarts, BIOS). Then rerun the release build through E:/SolidCraft-builds/Build-SolidCraft.ps1, set the Forge time limits from E:/SolidCraft-builds/smart/history.csv, and install clang. Keep E:/SolidCraft-builds/run-84ab87bf2b994e1f8a10321841cd2daa (partly deleted by the failed build).
 1. USER PAUSE — Do not resume any Forge item until the user confirms the new computer is ready and authorizes resumption.
 2. `M0-04-r-r-r` — Only after release, fetch origin/dev and origin/forge/M0-04-r-r-r. Verify 266105f772 and the recovered built range before planning recovery. Tune the new PC and check clang for wasm. Correction verification, audit and Gate 2 remain outstanding. Never merge the parked branch as accepted.
 3. `M0-05` — Generate a thumbnail and interactive GLB preview from a two-part assembly without changing it.
